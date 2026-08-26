@@ -12,6 +12,12 @@ permissions:
 jobs:
   snapshot:
     name: Update metrics issue
+    # The snapshot is published to a GitHub issue, and Issues are disabled by
+    # default on forks, so every call below fails with HTTP 410
+    # ("Issues has been disabled in this repository"). The figures reported are
+    # upstream-specific anyway (npm downloads, stars, forks, releases), so run
+    # the job only on the upstream repository instead of failing every month.
+    if: github.repository == 'affaan-m/ECC'
     runs-on: ubuntu-latest
     steps:
       - name: Update monthly metrics issue
